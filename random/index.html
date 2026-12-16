@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Random Quote Generator</title>
+  <script>
+    try {
+      var t = localStorage.getItem("quote:theme");
+      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <h1>Random Quote Generator</h1>
+      <button id="theme-btn" class="btn btn-ghost" type="button">Dark mode</button>
+    </header>
+
+    <section class="card quote-card" aria-live="polite">
+      <p id="quote-text" class="quote-text">Loading...</p>
+      <p id="quote-author" class="quote-author">—</p>
+    </section>
+
+    <div class="actions">
+      <button id="btn" class="btn btn-primary" type="button">New quote</button>
+      <button id="copy-btn" class="btn" type="button">Copy</button>
+      <button id="fav-btn" class="btn" type="button" aria-pressed="false">Save</button>
+      <button id="share-btn" class="btn" type="button">Share</button>
+      <button id="speak-btn" class="btn" type="button">Listen</button>
+    </div>
+
+    <p id="error" class="error" role="alert"></p>
+
+    <section class="favorites">
+      <h2>Saved quotes <span id="fav-count" class="count"></span></h2>
+      <ul id="fav-list" class="fav-list"></ul>
+      <p id="fav-empty" class="status">Nothing saved yet. Press Save on a quote you like.</p>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
