@@ -1,0 +1,87 @@
+:root {
+  --bg: #eef1f5;
+  --surface: #ffffff;
+  --ink: #141a26;
+  --muted: #5d6779;
+  --line: #d5dbe5;
+  --accent: #4457d9;
+  --accent-ink: #ffffff;
+  --accent-soft: #e3e7fb;
+  --danger: #b42b3a;
+  --radius: 14px;
+  --display: "Fraunces", Georgia, "Times New Roman", serif;
+  --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+:root[data-theme="dark"] {
+  --bg: #0f131b;
+  --surface: #171d29;
+  --ink: #e8ecf4;
+  --muted: #9aa5b8;
+  --line: #2a3347;
+  --danger: #ff8a96;
+}
+* { box-sizing: border-box; }
+html { color-scheme: light; }
+html[data-theme="dark"] { color-scheme: dark; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.shell { max-width: 760px; margin: 0 auto; padding: 28px 20px 64px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
+h1 { font-family: var(--display); font-weight: 600; font-size: clamp(1.5rem, 4vw, 2rem); letter-spacing: -0.01em; margin: 0; }
+h2 { font-family: var(--display); font-weight: 600; font-size: 1.25rem; margin: 0 0 12px; }
+button, input, select { font: inherit; color: inherit; }
+.btn {
+  appearance: none; cursor: pointer; border-radius: 999px; padding: 9px 18px;
+  border: 1px solid var(--line); background: var(--surface); font-weight: 500;
+  transition: background .15s, border-color .15s, transform .1s;
+}
+.btn:hover { border-color: var(--accent); }
+.btn:active { transform: scale(.97); }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover { filter: brightness(1.08); }
+.btn-ghost { background: transparent; }
+.btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
+.btn-danger { color: var(--danger); }
+input[type="text"], select {
+  border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 9px 16px; min-width: 0;
+}
+input[type="text"]:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.status { color: var(--muted); margin: 14px 0; min-height: 1.5em; }
+.error { color: var(--danger); margin: 8px 0; min-height: 1.5em; }
+.toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+  background: var(--ink); color: var(--bg); padding: 10px 18px; border-radius: 999px; font-size: .9rem;
+  transition: opacity .2s, transform .2s;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* Quote Generator */
+:root[data-theme="dark"] { --accent: #8f9cff; --accent-ink: #0f131b; --accent-soft: #1f2745; }
+.quote-card { position: relative; padding: 56px 36px 32px; margin-bottom: 20px; }
+.quote-card::before {
+  content: "\201C"; position: absolute; top: 4px; left: 24px;
+  font-family: var(--display); font-size: 6rem; line-height: 1; color: var(--accent);
+}
+.quote-text {
+  font-family: var(--display); font-weight: 500; font-size: clamp(1.4rem, 3.6vw, 2.1rem);
+  line-height: 1.35; margin: 0 0 20px; max-width: 34ch; text-wrap: balance;
+}
+.quote-author { margin: 0; color: var(--muted); font-weight: 500; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.favorites { margin-top: 40px; }
+.count { color: var(--muted); font-family: var(--body); font-size: .95rem; font-weight: 400; }
+.fav-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.fav-list li { display: flex; gap: 14px; align-items: flex-start; justify-content: space-between; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.fav-list blockquote { margin: 0; font-family: var(--display); }
+.fav-list cite { display: block; margin-top: 4px; font-family: var(--body); font-style: normal; font-size: .9rem; color: var(--muted); }
+.fav-list .btn { padding: 5px 12px; font-size: .9rem; flex-shrink: 0; }
